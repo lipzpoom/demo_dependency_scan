@@ -1,0 +1,42 @@
+# .github/workflows/snyk.yml
+# รัน Snyk scan อัตโนมัติทุกครั้งที่ push หรือเปิด PR
+# ต้องตั้งค่า secret ชื่อ SNYK_TOKEN ใน repo ก่อน (Settings > Secrets and variables > Actions)
+
+name: Snyk Security Scan
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  schedule:
+    - cron: '0 2 * * 1'   # ตรวจซ้ำทุกวันจันทร์ ตี 2 (UTC) เผื่อมีช่องโหว่ใหม่โผล่
+
+jobs:
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run Snyk to check for vulnerabilities
+        uses: snyk/actions/node@master
+        continue-on-error: true     # ไม่ให้ build ล้มทันที เพื่อให้ส่งผลขึ้น dashboard ได้
+        env:
+          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+        with:
+          # --severity-threshold=high จะ fail เฉพาะช่องโหว่ระดับ high ขึ้นไป
+          args: --severity-threshold=high --sarif-file-output=snyk.sarif
+
+      - name: Upload Snyk result to GitHub Code Scanning
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: snyk.sarif

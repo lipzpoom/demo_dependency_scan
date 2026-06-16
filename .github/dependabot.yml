@@ -1,0 +1,39 @@
+# .github/dependabot.yml
+# ไฟล์ config ของ Dependabot — วางไว้ที่ .github/dependabot.yml ของ repo
+# GitHub จะอ่านไฟล์นี้อัตโนมัติเมื่อ push ขึ้น repo
+
+version: 2
+updates:
+  # ---------- ดูแล dependency ของ npm ----------
+  - package-ecosystem: "npm"
+    directory: "/"                 # ตำแหน่งของ package.json (root)
+    schedule:
+      interval: "weekly"           # ตรวจสัปดาห์ละครั้ง (daily / weekly / monthly)
+      day: "monday"
+      time: "09:00"
+      timezone: "Asia/Bangkok"
+    open-pull-requests-limit: 10   # เปิด PR ค้างได้สูงสุดกี่ใบ
+    labels:
+      - "dependencies"
+      - "security"
+    commit-message:
+      prefix: "deps"               # ขึ้นต้น commit message ด้วย deps:
+    # จัดกลุ่ม update หลายตัวให้อยู่ใน PR เดียว ลด noise
+    groups:
+      production-dependencies:
+        dependency-type: "production"
+      development-dependencies:
+        dependency-type: "development"
+    # ตัวอย่างการ ignore (ถ้าไม่อยากให้อัปเดต major ของ express)
+    # ignore:
+    #   - dependency-name: "express"
+    #     update-types: ["version-update:semver-major"]
+
+  # ---------- ดูแล GitHub Actions เองด้วย ----------
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    labels:
+      - "ci"
+      - "dependencies"

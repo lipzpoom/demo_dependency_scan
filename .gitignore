@@ -1,0 +1,4 @@
+node_modules/
+snyk-report.json
+npm-audit-report.json
+snyk.sarif

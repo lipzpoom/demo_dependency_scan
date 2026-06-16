@@ -1,0 +1,25 @@
+{
+  "name": "dependency-security-poc",
+  "version": "1.0.0",
+  "description": "PoC สำหรับสาธิต Dependabot และ Snyk dependency scanning โดยใช้ dependency ที่มีช่องโหว่จริง",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "echo \"ยังไม่มี test\" && exit 0",
+    "snyk:test": "snyk test",
+    "snyk:test:json": "snyk test --json > snyk-report.json",
+    "snyk:monitor": "snyk monitor",
+    "audit": "npm audit",
+    "audit:json": "npm audit --json > npm-audit-report.json"
+  },
+  "author": "PoC Demo",
+  "license": "MIT",
+  "dependencies": {
+    "lodash": "4.17.4",
+    "express": "4.16.0",
+    "minimist": "1.2.0",
+    "axios": "0.21.0",
+    "jsonwebtoken": "8.3.0",
+    "node-fetch": "2.6.0"
+  }
+}
